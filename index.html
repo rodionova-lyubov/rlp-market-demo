@@ -3,211 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RLP Market Demo</title>
+  <title>RLP OTC Demo</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #050505;
-      --panel: #111111;
-      --panel-soft: #19121f;
-      --ink: #ffffff;
-      --muted: #a9a3b7;
-      --line: #2b2435;
-      --purple: #7b42ff;
-      --purple-soft: #24113f;
-      --orange: #ff5a00;
-      --orange-soft: #331600;
-      --good: #20c879;
-      --warn: #ffb020;
-      --danger: #ff6157;
+      color-scheme: light;
+      --bg: #f3f6fb;
+      --panel: #ffffff;
+      --soft: #f5f8fc;
+      --ink: #101827;
+      --muted: #6d7788;
+      --line: #dde5f0;
+      --blue: #1976c9;
+      --blue-soft: #e7f2ff;
+      --orange: #ff8a1f;
+      --orange-soft: #fff4e7;
+      --green: #0b8f63;
+      --shadow: 0 10px 28px rgba(16, 24, 39, 0.08);
       --radius: 8px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: linear-gradient(180deg, #eaf3ff 0, rgba(243, 246, 251, 0) 330px), var(--bg);
       color: var(--ink);
     }
 
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      border: 0;
-      cursor: pointer;
-    }
+    button, input { font: inherit; }
+    button { border: 0; cursor: pointer; }
 
     .app {
       width: min(100%, 520px);
       min-height: 100vh;
       margin: 0 auto;
-      padding: 14px 14px 88px;
-      background:
-        linear-gradient(135deg, rgba(123, 66, 255, 0.36), rgba(255, 90, 0, 0.14) 42%, transparent 72%),
-        var(--bg);
+      padding: 14px 14px 96px;
     }
 
-    .hero {
-      min-height: 160px;
-      padding: 18px;
-      border: 1px solid #36204f;
-      border-radius: var(--radius);
-      background:
-        linear-gradient(110deg, #210733, #5227a7 55%, #12001e);
-      overflow: hidden;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .logo {
-      display: grid;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 4px solid #000000;
-      border-radius: 999px;
-      background: var(--orange);
-      color: #000000;
-      font-weight: 950;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 28px;
-      padding: 4px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin: 0;
-    }
-
-    h1 {
-      max-width: 360px;
-      margin-top: 22px;
-      color: #ffffff;
-      font-size: 34px;
-      line-height: 0.98;
-      font-weight: 950;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      font-size: 20px;
-      line-height: 1.2;
-      font-weight: 850;
-    }
-
-    h3 {
-      font-size: 15px;
-      line-height: 1.3;
-      font-weight: 800;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .hero .sub {
-      max-width: 360px;
-      margin-top: 10px;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .notice {
-      margin-top: 12px;
-      padding: 11px;
-      border: 1px solid rgba(255, 90, 0, 0.52);
-      border-radius: var(--radius);
-      background: rgba(255, 90, 0, 0.12);
-      color: #ffd9c5;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .tabs {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 12px 0 16px;
-      padding: 6px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(5, 5, 5, 0.82);
+      z-index: 15;
+      padding: 10px 0 12px;
       backdrop-filter: blur(18px);
-    }
-
-    .tab {
-      min-height: 38px;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .tab.active {
-      background: var(--purple);
-      color: #ffffff;
-    }
-
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .stack {
-      display: grid;
-      gap: 10px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(17, 17, 17, 0.94);
-      overflow: hidden;
-    }
-
-    .card-body {
-      padding: 14px;
     }
 
     .row {
@@ -217,50 +56,109 @@
       gap: 10px;
     }
 
-    .seller {
+    .brand-left {
+      display: flex;
+      align-items: center;
       min-width: 0;
+      gap: 12px;
     }
 
-    .seller strong {
-      display: block;
+    .logo {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: #101827;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 22px; line-height: 1.12; font-weight: 850; }
+    h2 { font-size: 18px; line-height: 1.25; font-weight: 820; }
+    h3 { font-size: 15px; line-height: 1.3; font-weight: 800; }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .brand-copy { min-width: 0; }
+    .brand-copy .sub {
       overflow: hidden;
-      color: #ffffff;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 26px;
-      padding: 4px 9px;
+    .lang {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: var(--purple-soft);
-      color: #d8c9ff;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .lang button {
+      min-width: 34px;
+      min-height: 30px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
       font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
+      font-weight: 850;
     }
 
-    .pill.orange {
+    .lang button.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #ffc46f;
+      border-radius: var(--radius);
       background: var(--orange-soft);
-      color: #ffc8aa;
+      color: #724300;
+      font-size: 13px;
+      line-height: 1.45;
     }
 
-    .deal-grid {
+    .notice strong { color: #4a2b00; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 18px 0 12px;
+    }
+
+    .stack { display: grid; gap: 10px; }
+
+    .summary {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 13px;
+      margin-top: 14px;
     }
 
-    .metric {
+    .stat, .metric {
       min-width: 0;
-      padding: 10px;
-      border: 1px solid #2a2233;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #0b0b0b;
+      background: rgba(255, 255, 255, 0.86);
     }
+
+    .stat { padding: 10px; }
+    .metric { padding: 9px; background: var(--soft); }
 
     .label {
       display: block;
@@ -272,58 +170,116 @@
     .value {
       display: block;
       margin-top: 5px;
-      color: #ffffff;
-      font-size: 15px;
+      color: var(--ink);
+      font-size: 16px;
       font-weight: 900;
       overflow-wrap: anywhere;
     }
 
-    .actions {
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-body { padding: 14px; }
+
+    .seller {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .seller strong {
+      display: block;
+      overflow: hidden;
+      color: var(--ink);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .avatar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--blue-soft);
+      color: #0f5d9d;
+      font-weight: 900;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .pill.blue {
+      border-color: #cfe3f8;
+      background: var(--blue-soft);
+      color: #0f5d9d;
+    }
+
+    .pill.green {
+      border-color: #bdebd6;
+      background: #ecfbf4;
+      color: var(--green);
+    }
+
+    .deal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 13px;
     }
 
-    .actions.single {
-      grid-template-columns: 1fr;
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 13px;
     }
+
+    .actions.single { grid-template-columns: 1fr; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0 12px;
+      padding: 0 14px;
       border-radius: var(--radius);
-      background: var(--purple);
-      color: #ffffff;
+      background: var(--blue);
+      color: #fff;
       font-weight: 850;
       text-align: center;
     }
 
-    .btn.orange {
-      background: var(--orange);
-      color: #000000;
-    }
-
     .btn.secondary {
       border: 1px solid var(--line);
-      background: #0b0b0b;
-      color: #ffffff;
+      background: #fff;
+      color: var(--ink);
     }
 
-    .btn.ghost {
-      min-height: 34px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
+    .btn.orange {
+      background: var(--orange);
+      color: #231200;
     }
 
     .btn:disabled {
       cursor: default;
-      opacity: 0.52;
+      opacity: 0.55;
     }
 
     .field {
@@ -342,17 +298,30 @@
       min-height: 44px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #080808;
-      color: #ffffff;
+      background: #fff;
+      color: var(--ink);
       outline: none;
       padding: 0 12px;
     }
 
     .input:focus {
-      border-color: var(--purple);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(25, 118, 201, 0.12);
     }
 
-    .status {
+    .code-box {
+      padding: 11px;
+      border: 1px dashed #b8c7dc;
+      border-radius: var(--radius);
+      background: var(--soft);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .timeline {
       display: grid;
       gap: 8px;
       margin-top: 12px;
@@ -366,17 +335,17 @@
       padding: 10px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #0b0b0b;
+      background: #fbfcff;
     }
 
     .step.active {
-      border-color: var(--orange);
-      background: rgba(255, 90, 0, 0.09);
+      border-color: #9dcdf5;
+      background: #eff7ff;
     }
 
     .step.done {
-      border-color: rgba(32, 200, 121, 0.6);
-      background: rgba(32, 200, 121, 0.08);
+      border-color: #a9dfc5;
+      background: #f0fbf5;
     }
 
     .dot {
@@ -385,57 +354,80 @@
       height: 28px;
       place-items: center;
       border-radius: 999px;
-      background: #201d25;
-      color: var(--muted);
+      background: #dfe7f2;
+      color: #5b6677;
       font-size: 12px;
       font-weight: 900;
     }
 
     .step.active .dot {
-      background: var(--orange);
-      color: #000000;
+      background: var(--blue);
+      color: #fff;
     }
 
     .step.done .dot {
-      background: var(--good);
-      color: #000000;
-    }
-
-    .code-box {
-      margin-top: 10px;
-      padding: 12px;
-      border: 1px dashed rgba(123, 66, 255, 0.72);
-      border-radius: var(--radius);
-      background: #0b0b0b;
-      color: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      overflow-wrap: anywhere;
+      background: var(--green);
+      color: #fff;
     }
 
     .empty {
-      padding: 22px 12px;
+      padding: 28px 14px;
       border: 1px dashed var(--line);
       border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--muted);
       text-align: center;
       line-height: 1.45;
     }
 
+    .bottom-nav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 30;
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px);
+    }
+
+    .bottom-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .nav-btn.active {
+      background: var(--blue-soft);
+      color: #0f5d9d;
+    }
+
     .toast {
       position: fixed;
       right: 14px;
-      bottom: 16px;
+      bottom: 82px;
       left: 14px;
       z-index: 40;
       width: min(492px, calc(100% - 28px));
       margin: 0 auto;
       padding: 12px;
-      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #111111;
-      color: #ffffff;
+      background: #101827;
+      color: #fff;
       font-size: 13px;
+      line-height: 1.4;
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
@@ -447,277 +439,466 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 380px) {
-      .deal-grid {
-        grid-template-columns: 1fr;
+    @media (min-width: 760px) {
+      .app { padding-top: 24px; }
+      .bottom-nav {
+        right: calc((100vw - 520px) / 2);
+        left: calc((100vw - 520px) / 2);
+        border-right: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+        border-radius: 14px 14px 0 0;
       }
+    }
 
-      h1 {
-        font-size: 30px;
-      }
+    @media (max-width: 390px) {
+      .deal-grid, .summary { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="app">
-    <header class="hero">
-      <div class="brand">
-        <div class="logo">R</div>
-        <span class="tag">DEMO ONLY</span>
+    <header class="topbar">
+      <div class="row">
+        <div class="brand-left">
+          <div class="logo">RLP</div>
+          <div class="brand-copy">
+            <h1 data-i18n="appTitle">RLP OTC Demo</h1>
+            <p class="sub" data-i18n="appSubtitle">Manual escrow Mini App demo</p>
+          </div>
+        </div>
+        <div class="lang" aria-label="Language">
+          <button data-lang="en" class="active">EN</button>
+          <button data-lang="ru">RU</button>
+          <button data-lang="tr">TR</button>
+        </div>
       </div>
-      <h1>RLP OTC Market</h1>
-      <p class="sub">A simple Telegram Mini App flow for community escrow deals.</p>
+
+      <div class="notice">
+        <strong data-i18n="noticeStrong">Demo only.</strong>
+        <span data-i18n="noticeText">No Rally API, no real RLP transfer, no wallet connection and no real money.</span>
+      </div>
     </header>
 
-    <div class="notice">
-      No real money, no Rally API, no automatic RLP transfer. This prototype is only for product testing.
-    </div>
-
-    <nav class="tabs" aria-label="Main navigation">
-      <button class="tab active" data-screen="offers">Offers</button>
-      <button class="tab" data-screen="sell">Sell</button>
-      <button class="tab" data-screen="profile">Profile</button>
-      <button class="tab" data-screen="deal">Deal</button>
-    </nav>
-
-    <section class="screen active" id="offers">
+    <section class="screen active" id="offersScreen">
       <div class="section-head">
         <div>
-          <h2>Open offers</h2>
-          <p class="sub">Choose an offer and start a manual escrow deal.</p>
+          <h2 data-i18n="offersTitle">Offers</h2>
+          <p class="sub" data-i18n="offersSubtitle">Simple RLP offers with manual escrow.</p>
         </div>
-        <button class="btn ghost" id="resetBtn">Reset</button>
       </div>
-      <div class="stack" id="offerList"></div>
+      <div class="summary" id="summary"></div>
+      <div class="stack" id="offerList" style="margin-top: 12px;"></div>
     </section>
 
-    <section class="screen" id="sell">
+    <section class="screen" id="sellScreen">
       <div class="section-head">
         <div>
-          <h2>Create offer</h2>
-          <p class="sub">For sellers. X verification is required before publishing.</p>
+          <h2 data-i18n="sellTitle">Sell RLP</h2>
+          <p class="sub" data-i18n="sellSubtitle">Create a demo offer after X verification.</p>
         </div>
       </div>
       <div class="card">
         <div class="card-body stack">
           <div class="field">
-            <label for="sellAmount">RLP amount</label>
-            <input class="input" id="sellAmount" inputmode="numeric" placeholder="Example: 10000">
+            <label for="sellAmount" data-i18n="rlpAmount">RLP amount</label>
+            <input class="input" id="sellAmount" inputmode="numeric" placeholder="10000">
           </div>
           <div class="field">
-            <label for="sellPrice">Price in USDC</label>
-            <input class="input" id="sellPrice" inputmode="decimal" placeholder="Example: 75">
+            <label for="sellPrice" data-i18n="priceUsdc">Price in USDC</label>
+            <input class="input" id="sellPrice" inputmode="decimal" placeholder="75">
           </div>
           <div class="field">
-            <label for="sellWallet">Base wallet for payout</label>
+            <label for="sellWallet" data-i18n="payoutWallet">Base payout wallet</label>
             <input class="input" id="sellWallet" placeholder="0x...">
           </div>
-          <button class="btn orange" id="createOfferBtn">Publish demo offer</button>
-          <p class="sub">In the real app, escrow should review risky or large offers before they go live.</p>
+          <div class="actions single">
+            <button class="btn" id="createOfferBtn" data-i18n="publishOffer">Publish demo offer</button>
+          </div>
+          <p class="sub" data-i18n="sellHint">In the real product, escrow should review risky or large offers before they go live.</p>
         </div>
       </div>
     </section>
 
-    <section class="screen" id="profile">
+    <section class="screen" id="verifyScreen">
       <div class="section-head">
         <div>
-          <h2>Profile</h2>
-          <p class="sub">Telegram is the free login. X is checked manually.</p>
+          <h2 data-i18n="verifyTitle">X verification</h2>
+          <p class="sub" data-i18n="verifySubtitle">Free manual check: username plus code post.</p>
         </div>
       </div>
-
       <div class="stack">
         <div class="card">
           <div class="card-body">
             <div class="row">
               <div>
                 <h3>Telegram</h3>
-                <p class="sub" id="telegramName">Connected as Telegram user</p>
+                <p class="sub" id="telegramName">Telegram user</p>
               </div>
-              <span class="pill">Connected</span>
+              <span class="pill green" data-i18n="connected">Connected</span>
             </div>
           </div>
         </div>
-
         <div class="card">
           <div class="card-body stack">
             <div class="row">
               <div>
-                <h3>X verification</h3>
+                <h3 data-i18n="manualX">Manual X check</h3>
                 <p class="sub" id="xStatus">Not submitted</p>
               </div>
-              <span class="pill orange" id="xBadge">Manual</span>
+              <span class="pill blue" id="xBadge">Manual</span>
             </div>
-
             <div class="field">
-              <label for="xHandle">Your X username</label>
+              <label for="xHandle" data-i18n="xUsername">Your X username</label>
               <input class="input" id="xHandle" placeholder="@your_handle">
             </div>
-
             <div class="code-box" id="verifyCode">Verification code will appear here.</div>
-
             <div class="actions">
-              <button class="btn" id="requestVerifyBtn">Generate code</button>
-              <button class="btn secondary" id="markTweetBtn">I posted it</button>
+              <button class="btn" id="generateCodeBtn" data-i18n="generateCode">Generate code</button>
+              <button class="btn secondary" id="postedCodeBtn" data-i18n="postedCode">I posted it</button>
             </div>
             <div class="actions single">
-              <button class="btn secondary" id="escrowVerifyBtn">Escrow: mark verified</button>
+              <button class="btn orange" id="escrowVerifyBtn" data-i18n="escrowVerify">Escrow: mark verified</button>
             </div>
-            <p class="sub">Post this code from your X account. Escrow checks it manually and marks the profile as verified.</p>
+            <p class="sub" data-i18n="verifyHint">Seller posts the code on X. Escrow checks it manually and marks the profile as verified.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="screen" id="deal">
+    <section class="screen" id="dealScreen">
       <div class="section-head">
         <div>
-          <h2>Current deal</h2>
-          <p class="sub">A simple escrow status tracker.</p>
+          <h2 data-i18n="dealTitle">Deal</h2>
+          <p class="sub" data-i18n="dealSubtitle">Manual escrow status tracker.</p>
         </div>
       </div>
       <div id="dealBox"></div>
     </section>
   </main>
 
+  <nav class="bottom-nav" aria-label="Navigation">
+    <div class="bottom-inner">
+      <button class="nav-btn active" data-screen="offersScreen" data-i18n="navOffers">Offers</button>
+      <button class="nav-btn" data-screen="sellScreen" data-i18n="navSell">Sell</button>
+      <button class="nav-btn" data-screen="verifyScreen" data-i18n="navVerify">Verify</button>
+      <button class="nav-btn" data-screen="dealScreen" data-i18n="navDeal">Deal</button>
+    </div>
+  </nav>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    const OFFERS = [
-      { id: "offer-1", seller: "@base_writer", rlp: 12000, price: 90, status: "Active" },
-      { id: "offer-2", seller: "@thread_hunter", rlp: 25000, price: 185, status: "Active" },
-      { id: "offer-3", seller: "@questpilot", rlp: 6000, price: 48, status: "Active" }
-    ];
+    const TRANSLATIONS = {
+      en: {
+        appTitle: "RLP OTC Demo",
+        appSubtitle: "Manual escrow Mini App demo",
+        noticeStrong: "Demo only.",
+        noticeText: "No Rally API, no real RLP transfer, no wallet connection and no real money.",
+        offersTitle: "Offers",
+        offersSubtitle: "Simple RLP offers with manual escrow.",
+        sellTitle: "Sell RLP",
+        sellSubtitle: "Create a demo offer after X verification.",
+        verifyTitle: "X verification",
+        verifySubtitle: "Free manual check: username plus code post.",
+        dealTitle: "Deal",
+        dealSubtitle: "Manual escrow status tracker.",
+        navOffers: "Offers",
+        navSell: "Sell",
+        navVerify: "Verify",
+        navDeal: "Deal",
+        totalOffers: "Offers",
+        totalRlp: "RLP listed",
+        avgRate: "Avg per 1k",
+        amount: "RLP",
+        price: "Price",
+        per1k: "Per 1k",
+        buy: "Buy with escrow",
+        details: "Details",
+        rlpAmount: "RLP amount",
+        priceUsdc: "Price in USDC",
+        payoutWallet: "Base payout wallet",
+        publishOffer: "Publish demo offer",
+        sellHint: "In the real product, escrow should review risky or large offers before they go live.",
+        connected: "Connected",
+        manualX: "Manual X check",
+        xUsername: "Your X username",
+        generateCode: "Generate code",
+        postedCode: "I posted it",
+        escrowVerify: "Escrow: mark verified",
+        verifyHint: "Seller posts the code on X. Escrow checks it manually and marks the profile as verified.",
+        codeEmpty: "Verification code will appear here.",
+        codePost: "Post this from {handle}: {code}",
+        statusNotSubmitted: "Not submitted",
+        statusCodeGenerated: "Code generated",
+        statusWaiting: "Waiting for escrow check",
+        statusVerified: "Verified by escrow",
+        badgeManual: "Manual",
+        badgeVerified: "Verified",
+        noDeal: "No active deal. Pick an offer to start.",
+        escrowAddress: "Escrow address",
+        nextStatus: "Next status",
+        cancelDeal: "Cancel",
+        active: "Active",
+        enterX: "Enter your X username first.",
+        codeGeneratedToast: "Verification code generated.",
+        postFirst: "Generate a code first.",
+        waitingToast: "Escrow can now check your X post manually.",
+        mustPost: "User must post the code first.",
+        verifiedToast: "X profile marked as verified.",
+        verifyRequired: "Seller must pass manual X verification first.",
+        fillOffer: "Enter RLP amount, USDC price, and Base wallet.",
+        offerPublished: "Demo offer published.",
+        offerReserved: "Offer reserved in demo mode.",
+        dealUpdated: "Deal status updated.",
+        dealCancelled: "Demo deal cancelled.",
+        demoSeller: "Demo seller",
+        limit: "Limit",
+        steps: ["Offer reserved", "Buyer sends USDC", "Escrow confirms USDC", "Seller transfers RLP", "Escrow pays seller", "Deal closed"],
+        stepHelp: ["Buyer opened the deal. Escrow can review it.", "Buyer sends USDC on Base outside this demo.", "Escrow checks the transaction manually.", "Seller moves RLP through the available Rally process.", "Escrow sends USDC to the seller wallet.", "The deal is finished."]
+      },
+      ru: {
+        appTitle: "RLP OTC Demo",
+        appSubtitle: "Демо Mini App с ручным эскроу",
+        noticeStrong: "Только демо.",
+        noticeText: "Нет Rally API, реального перевода RLP, подключения кошелька и настоящих денег.",
+        offersTitle: "Офферы",
+        offersSubtitle: "Простые заявки RLP через ручной эскроу.",
+        sellTitle: "Продать RLP",
+        sellSubtitle: "Создать демо-оффер после проверки X.",
+        verifyTitle: "Проверка X",
+        verifySubtitle: "Бесплатная ручная проверка: username и пост с кодом.",
+        dealTitle: "Сделка",
+        dealSubtitle: "Ручной трекер статуса эскроу.",
+        navOffers: "Офферы",
+        navSell: "Продать",
+        navVerify: "Проверка",
+        navDeal: "Сделка",
+        totalOffers: "Офферов",
+        totalRlp: "RLP в ленте",
+        avgRate: "Средн. за 1k",
+        amount: "RLP",
+        price: "Цена",
+        per1k: "За 1k",
+        buy: "Купить через эскроу",
+        details: "Детали",
+        rlpAmount: "Количество RLP",
+        priceUsdc: "Цена в USDC",
+        payoutWallet: "Base-кошелек для выплаты",
+        publishOffer: "Опубликовать демо-оффер",
+        sellHint: "В реальном продукте эскроу должен проверять рискованные или крупные офферы перед публикацией.",
+        connected: "Подключен",
+        manualX: "Ручная проверка X",
+        xUsername: "Ваш X username",
+        generateCode: "Сгенерировать код",
+        postedCode: "Я опубликовал",
+        escrowVerify: "Эскроу: отметить проверенным",
+        verifyHint: "Продавец публикует код в X. Эскроу проверяет его вручную и отмечает профиль проверенным.",
+        codeEmpty: "Код проверки появится здесь.",
+        codePost: "Опубликуйте от {handle}: {code}",
+        statusNotSubmitted: "Не отправлено",
+        statusCodeGenerated: "Код создан",
+        statusWaiting: "Ожидает проверки эскроу",
+        statusVerified: "Проверено эскроу",
+        badgeManual: "Вручную",
+        badgeVerified: "Проверен",
+        noDeal: "Активной сделки нет. Выберите оффер.",
+        escrowAddress: "Адрес эскроу",
+        nextStatus: "Следующий статус",
+        cancelDeal: "Отменить",
+        active: "Активен",
+        enterX: "Сначала введите X username.",
+        codeGeneratedToast: "Код проверки создан.",
+        postFirst: "Сначала сгенерируйте код.",
+        waitingToast: "Теперь эскроу может проверить ваш X-пост вручную.",
+        mustPost: "Сначала пользователь должен опубликовать код.",
+        verifiedToast: "X-профиль отмечен как проверенный.",
+        verifyRequired: "Продавец должен пройти ручную проверку X.",
+        fillOffer: "Введите RLP, цену в USDC и Base-кошелек.",
+        offerPublished: "Демо-оффер опубликован.",
+        offerReserved: "Оффер зарезервирован в демо-режиме.",
+        dealUpdated: "Статус сделки обновлен.",
+        dealCancelled: "Демо-сделка отменена.",
+        demoSeller: "Демо-продавец",
+        limit: "Лимит",
+        steps: ["Оффер зарезервирован", "Покупатель отправляет USDC", "Эскроу подтверждает USDC", "Продавец передает RLP", "Эскроу платит продавцу", "Сделка закрыта"],
+        stepHelp: ["Покупатель открыл сделку. Эскроу может проверить ее.", "Покупатель отправляет USDC в Base вне этого демо.", "Эскроу вручную проверяет транзакцию.", "Продавец передает RLP доступным процессом Rally.", "Эскроу отправляет USDC на кошелек продавца.", "Сделка завершена."]
+      },
+      tr: {
+        appTitle: "RLP OTC Demo",
+        appSubtitle: "Manuel emanet Mini App demosu",
+        noticeStrong: "Sadece demo.",
+        noticeText: "Rally API yok, gerçek RLP transferi yok, cüzdan bağlantısı yok ve gerçek para yok.",
+        offersTitle: "Teklifler",
+        offersSubtitle: "Manuel emanet ile basit RLP teklifleri.",
+        sellTitle: "RLP Sat",
+        sellSubtitle: "X doğrulamasından sonra demo teklif oluştur.",
+        verifyTitle: "X doğrulama",
+        verifySubtitle: "Ücretsiz manuel kontrol: kullanıcı adı ve kod gönderisi.",
+        dealTitle: "İşlem",
+        dealSubtitle: "Manuel emanet durum takipçisi.",
+        navOffers: "Teklifler",
+        navSell: "Sat",
+        navVerify: "Doğrula",
+        navDeal: "İşlem",
+        totalOffers: "Teklif",
+        totalRlp: "Listelenen RLP",
+        avgRate: "1k ort.",
+        amount: "RLP",
+        price: "Fiyat",
+        per1k: "1k için",
+        buy: "Emanet ile al",
+        details: "Detay",
+        rlpAmount: "RLP miktarı",
+        priceUsdc: "USDC fiyatı",
+        payoutWallet: "Base ödeme cüzdanı",
+        publishOffer: "Demo teklifi yayınla",
+        sellHint: "Gerçek üründe emanet, riskli veya büyük teklifleri yayından önce kontrol etmelidir.",
+        connected: "Bağlı",
+        manualX: "Manuel X kontrolü",
+        xUsername: "X kullanıcı adınız",
+        generateCode: "Kod oluştur",
+        postedCode: "Paylaştım",
+        escrowVerify: "Emanet: doğrulandı işaretle",
+        verifyHint: "Satıcı kodu X'te paylaşır. Emanet manuel kontrol eder ve profili doğrular.",
+        codeEmpty: "Doğrulama kodu burada görünecek.",
+        codePost: "{handle} hesabından bunu paylaşın: {code}",
+        statusNotSubmitted: "Gönderilmedi",
+        statusCodeGenerated: "Kod oluşturuldu",
+        statusWaiting: "Emanet kontrolü bekleniyor",
+        statusVerified: "Emanet tarafından doğrulandı",
+        badgeManual: "Manuel",
+        badgeVerified: "Doğrulandı",
+        noDeal: "Aktif işlem yok. Başlamak için teklif seçin.",
+        escrowAddress: "Emanet adresi",
+        nextStatus: "Sonraki durum",
+        cancelDeal: "İptal",
+        active: "Aktif",
+        enterX: "Önce X kullanıcı adınızı girin.",
+        codeGeneratedToast: "Doğrulama kodu oluşturuldu.",
+        postFirst: "Önce kod oluşturun.",
+        waitingToast: "Emanet artık X gönderinizi manuel kontrol edebilir.",
+        mustPost: "Kullanıcı önce kodu paylaşmalı.",
+        verifiedToast: "X profili doğrulanmış olarak işaretlendi.",
+        verifyRequired: "Satıcı önce manuel X doğrulamasından geçmeli.",
+        fillOffer: "RLP miktarı, USDC fiyatı ve Base cüzdanı girin.",
+        offerPublished: "Demo teklif yayınlandı.",
+        offerReserved: "Teklif demo modunda rezerve edildi.",
+        dealUpdated: "İşlem durumu güncellendi.",
+        dealCancelled: "Demo işlem iptal edildi.",
+        demoSeller: "Demo satıcı",
+        limit: "Limit",
+        steps: ["Teklif rezerve edildi", "Alıcı USDC gönderir", "Emanet USDC onaylar", "Satıcı RLP aktarır", "Emanet satıcıya ödeme yapar", "İşlem kapandı"],
+        stepHelp: ["Alıcı işlemi açtı. Emanet inceleyebilir.", "Alıcı USDC'yi Base üzerinde bu demonun dışında gönderir.", "Emanet işlemi manuel kontrol eder.", "Satıcı RLP'yi mevcut Rally süreciyle aktarır.", "Emanet USDC'yi satıcı cüzdanına gönderir.", "İşlem tamamlandı."]
+      }
+    };
 
-    const DEAL_STEPS = [
-      "Offer reserved",
-      "Buyer sends USDC to escrow",
-      "Escrow confirms USDC",
-      "Seller transfers RLP",
-      "Escrow pays seller",
-      "Deal closed"
+    const BASE_OFFERS = [
+      { id: "offer-1", seller: "@base_writer", initials: "BW", rlp: 12000, price: 90, min: 4000 },
+      { id: "offer-2", seller: "@thread_hunter", initials: "TH", rlp: 25000, price: 185, min: 7000 },
+      { id: "offer-3", seller: "@questpilot", initials: "QP", rlp: 6000, price: 48, min: 2500 }
     ];
 
     const ESCROW_ADDRESS = "0xDemoEscrow000000000000000000000000Base";
-    const STORAGE_KEY = "rlp_market_simple_demo";
+    const STORAGE_KEY = "rlp_otc_multilang_demo";
 
     const state = loadState();
-    const tabs = document.querySelectorAll(".tab");
+    const langButtons = document.querySelectorAll("[data-lang]");
     const screens = document.querySelectorAll(".screen");
+    const navButtons = document.querySelectorAll(".nav-btn");
     const offerList = document.querySelector("#offerList");
+    const summary = document.querySelector("#summary");
     const dealBox = document.querySelector("#dealBox");
     const toast = document.querySelector("#toast");
     const telegramName = document.querySelector("#telegramName");
     const xStatus = document.querySelector("#xStatus");
     const xBadge = document.querySelector("#xBadge");
-    const verifyCode = document.querySelector("#verifyCode");
     const xHandle = document.querySelector("#xHandle");
+    const verifyCode = document.querySelector("#verifyCode");
 
     initTelegram();
     render();
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => showScreen(tab.dataset.screen));
+    langButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        state.lang = button.dataset.lang;
+        saveState();
+        render();
+      });
     });
 
-    document.querySelector("#resetBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(STORAGE_KEY);
-      state.customOffers = [];
-      state.deal = null;
-      state.profile = defaultProfile();
-      render();
-      showScreen("offers");
-      showToast("Demo session reset.");
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => showScreen(button.dataset.screen));
     });
 
-    document.querySelector("#requestVerifyBtn").addEventListener("click", () => {
+    document.querySelector("#generateCodeBtn").addEventListener("click", () => {
       const handle = normalizeHandle(xHandle.value);
-      if (!handle) {
-        showToast("Enter your X username first.");
-        return;
-      }
-
+      if (!handle) return showToast(t("enterX"));
       state.profile.xHandle = handle;
       state.profile.xCode = "RLP-" + Math.floor(1000 + Math.random() * 9000);
-      state.profile.xStatus = "Code generated";
+      state.profile.xStatusKey = "statusCodeGenerated";
       saveState();
       renderProfile();
-      showToast("Verification code generated.");
+      showToast(t("codeGeneratedToast"));
     });
 
-    document.querySelector("#markTweetBtn").addEventListener("click", () => {
-      if (!state.profile.xCode) {
-        showToast("Generate a code first.");
-        return;
-      }
-
-      state.profile.xStatus = "Waiting for escrow check";
+    document.querySelector("#postedCodeBtn").addEventListener("click", () => {
+      if (!state.profile.xCode) return showToast(t("postFirst"));
+      state.profile.xStatusKey = "statusWaiting";
       saveState();
       renderProfile();
-      showToast("Escrow can now check your X post manually.");
+      showToast(t("waitingToast"));
     });
 
     document.querySelector("#escrowVerifyBtn").addEventListener("click", () => {
-      if (state.profile.xStatus !== "Waiting for escrow check") {
-        showToast("User must post the code first.");
-        return;
-      }
-
-      state.profile.xStatus = "Verified by escrow";
+      if (state.profile.xStatusKey !== "statusWaiting") return showToast(t("mustPost"));
+      state.profile.xStatusKey = "statusVerified";
       saveState();
       renderProfile();
-      showToast("X profile marked as verified.");
+      showToast(t("verifiedToast"));
     });
 
     document.querySelector("#createOfferBtn").addEventListener("click", () => {
-      if (state.profile.xStatus !== "Verified by escrow") {
-        showToast("Seller must pass manual X verification first.");
-        showScreen("profile");
+      if (state.profile.xStatusKey !== "statusVerified") {
+        showToast(t("verifyRequired"));
+        showScreen("verifyScreen");
         return;
       }
-
       const rlp = Number(document.querySelector("#sellAmount").value);
       const price = Number(document.querySelector("#sellPrice").value);
       const wallet = document.querySelector("#sellWallet").value.trim();
-
-      if (!rlp || !price || !wallet.startsWith("0x")) {
-        showToast("Enter RLP amount, USDC price, and Base wallet.");
-        return;
-      }
-
+      if (!rlp || !price || !wallet.startsWith("0x")) return showToast(t("fillOffer"));
       state.customOffers.unshift({
         id: "custom-" + Date.now(),
-        seller: state.profile.xHandle,
+        seller: state.profile.xHandle || "@demo_seller",
+        initials: "ME",
         rlp,
         price,
-        status: "Active"
+        min: rlp
       });
       saveState();
       renderOffers();
-      showScreen("offers");
-      showToast("Demo offer published.");
+      renderSummary();
+      showScreen("offersScreen");
+      showToast(t("offerPublished"));
     });
+
+    function defaultProfile() {
+      return { telegram: "Telegram user", xHandle: "", xCode: "", xStatusKey: "statusNotSubmitted" };
+    }
 
     function loadState() {
       try {
         const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
         return {
+          lang: saved.lang || "en",
+          profile: saved.profile || defaultProfile(),
           customOffers: saved.customOffers || [],
-          deal: saved.deal || null,
-          profile: saved.profile || defaultProfile()
+          deal: saved.deal || null
         };
       } catch {
-        return { customOffers: [], deal: null, profile: defaultProfile() };
+        return { lang: "en", profile: defaultProfile(), customOffers: [], deal: null };
       }
-    }
-
-    function defaultProfile() {
-      return {
-        telegram: "Telegram user",
-        xHandle: "",
-        xCode: "",
-        xStatus: "Not submitted"
-      };
     }
 
     function saveState() {
@@ -726,10 +907,7 @@
 
     function initTelegram() {
       const tg = window.Telegram && window.Telegram.WebApp;
-      if (!tg) {
-        return;
-      }
-
+      if (!tg) return;
       tg.ready();
       tg.expand();
       const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
@@ -739,42 +917,75 @@
       }
     }
 
+    function t(key) {
+      return TRANSLATIONS[state.lang][key] || TRANSLATIONS.en[key] || key;
+    }
+
     function render() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      langButtons.forEach((button) => button.classList.toggle("active", button.dataset.lang === state.lang));
+      renderSummary();
       renderOffers();
       renderProfile();
       renderDeal();
     }
 
+    function renderSummary() {
+      const offers = allOffers();
+      const totalRlp = offers.reduce((sum, offer) => sum + offer.rlp, 0);
+      const totalUsdc = offers.reduce((sum, offer) => sum + offer.price, 0);
+      const avg = totalUsdc / totalRlp * 1000;
+      summary.innerHTML = [
+        stat(t("totalOffers"), offers.length),
+        stat(t("totalRlp"), compactNumber(totalRlp)),
+        stat(t("avgRate"), "$" + avg.toFixed(2))
+      ].join("");
+    }
+
+    function stat(label, value) {
+      return `<div class="stat"><span class="label">${label}</span><span class="value">${value}</span></div>`;
+    }
+
+    function allOffers() {
+      return [...state.customOffers, ...BASE_OFFERS];
+    }
+
     function renderOffers() {
-      const allOffers = [...state.customOffers, ...OFFERS];
-      offerList.innerHTML = allOffers.map((offer) => {
+      offerList.innerHTML = allOffers().map((offer) => {
         const rate = offer.price / offer.rlp * 1000;
         return `
           <article class="card">
             <div class="card-body">
               <div class="row">
-                <div class="seller">
-                  <strong>${offer.seller}</strong>
-                  <p class="sub">${offer.status}</p>
+                <div class="brand-left">
+                  <div class="avatar">${offer.initials}</div>
+                  <div class="seller">
+                    <strong>${offer.seller}</strong>
+                    <p class="sub">${t("active")}</p>
+                  </div>
                 </div>
-                <span class="pill">Manual escrow</span>
+                <span class="pill">${t("limit")} ${formatNumber(offer.min)}+</span>
               </div>
               <div class="deal-grid">
                 <div class="metric">
-                  <span class="label">RLP</span>
+                  <span class="label">${t("amount")}</span>
                   <span class="value">${formatNumber(offer.rlp)}</span>
                 </div>
                 <div class="metric">
-                  <span class="label">Price</span>
+                  <span class="label">${t("price")}</span>
                   <span class="value">${offer.price} USDC</span>
                 </div>
                 <div class="metric">
-                  <span class="label">Per 1k</span>
+                  <span class="label">${t("per1k")}</span>
                   <span class="value">$${rate.toFixed(2)}</span>
                 </div>
               </div>
-              <div class="actions single">
-                <button class="btn orange" data-buy="${offer.id}">Buy with escrow</button>
+              <div class="actions">
+                <button class="btn" data-buy="${offer.id}">${t("buy")}</button>
+                <button class="btn secondary" data-details="${offer.id}">${t("details")}</button>
               </div>
             </div>
           </article>
@@ -784,46 +995,46 @@
       offerList.querySelectorAll("[data-buy]").forEach((button) => {
         button.addEventListener("click", () => startDeal(button.dataset.buy));
       });
+      offerList.querySelectorAll("[data-details]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const offer = allOffers().find((item) => item.id === button.dataset.details);
+          showToast(`${offer.seller}: ${formatNumber(offer.rlp)} RLP, ${offer.price} USDC`);
+        });
+      });
     }
 
     function renderProfile() {
       telegramName.textContent = state.profile.telegram;
       xHandle.value = state.profile.xHandle || "";
-      xStatus.textContent = state.profile.xStatus;
+      xStatus.textContent = t(state.profile.xStatusKey);
       verifyCode.textContent = state.profile.xCode
-        ? `Post this from ${state.profile.xHandle}: ${state.profile.xCode}`
-        : "Verification code will appear here.";
-
-      if (state.profile.xStatus === "Verified by escrow") {
-        xBadge.textContent = "Verified";
-        xBadge.className = "pill";
-      } else {
-        xBadge.textContent = "Manual";
-        xBadge.className = "pill orange";
-      }
+        ? t("codePost").replace("{handle}", state.profile.xHandle).replace("{code}", state.profile.xCode)
+        : t("codeEmpty");
+      const verified = state.profile.xStatusKey === "statusVerified";
+      xBadge.textContent = verified ? t("badgeVerified") : t("badgeManual");
+      xBadge.className = verified ? "pill green" : "pill blue";
     }
 
     function renderDeal() {
       if (!state.deal) {
-        dealBox.innerHTML = `<div class="empty">No active deal. Pick an offer to start.</div>`;
+        dealBox.innerHTML = `<div class="empty">${t("noDeal")}</div>`;
         return;
       }
-
+      const steps = t("steps");
+      const stepHelp = t("stepHelp");
       dealBox.innerHTML = `
         <div class="card">
           <div class="card-body">
             <div class="row">
               <div>
                 <h3>${formatNumber(state.deal.rlp)} RLP</h3>
-                <p class="sub">${state.deal.price} USDC from ${state.deal.seller}</p>
+                <p class="sub">${state.deal.price} USDC · ${state.deal.seller}</p>
               </div>
-              <span class="pill orange">${DEAL_STEPS[state.deal.step]}</span>
+              <span class="pill blue">${steps[state.deal.step]}</span>
             </div>
-
-            <div class="code-box">Escrow address: ${ESCROW_ADDRESS}</div>
-
-            <div class="status">
-              ${DEAL_STEPS.map((step, index) => {
+            <div class="code-box" style="margin-top: 12px;">${t("escrowAddress")}: ${ESCROW_ADDRESS}</div>
+            <div class="timeline">
+              ${steps.map((step, index) => {
                 const cls = index < state.deal.step ? "done" : index === state.deal.step ? "active" : "";
                 const mark = index < state.deal.step ? "OK" : index + 1;
                 return `
@@ -831,68 +1042,47 @@
                     <div class="dot">${mark}</div>
                     <div>
                       <h3>${step}</h3>
-                      <p class="sub">${stepHelp(index)}</p>
+                      <p class="sub">${stepHelp[index]}</p>
                     </div>
                   </div>
                 `;
               }).join("")}
             </div>
-
             <div class="actions">
-              <button class="btn" id="nextDealBtn" ${state.deal.step >= DEAL_STEPS.length - 1 ? "disabled" : ""}>Next status</button>
-              <button class="btn secondary" id="closeDealBtn">Cancel</button>
+              <button class="btn" id="nextDealBtn" ${state.deal.step >= steps.length - 1 ? "disabled" : ""}>${t("nextStatus")}</button>
+              <button class="btn secondary" id="cancelDealBtn">${t("cancelDeal")}</button>
             </div>
           </div>
         </div>
       `;
-
       document.querySelector("#nextDealBtn").addEventListener("click", () => {
-        if (state.deal.step < DEAL_STEPS.length - 1) {
+        if (state.deal.step < steps.length - 1) {
           state.deal.step += 1;
           saveState();
           renderDeal();
-          showToast("Deal status updated.");
+          showToast(t("dealUpdated"));
         }
       });
-
-      document.querySelector("#closeDealBtn").addEventListener("click", () => {
+      document.querySelector("#cancelDealBtn").addEventListener("click", () => {
         state.deal = null;
         saveState();
         renderDeal();
-        showToast("Demo deal cancelled.");
+        showToast(t("dealCancelled"));
       });
     }
 
     function startDeal(offerId) {
-      const offer = [...state.customOffers, ...OFFERS].find((item) => item.id === offerId);
-      state.deal = {
-        offerId: offer.id,
-        seller: offer.seller,
-        rlp: offer.rlp,
-        price: offer.price,
-        step: 0
-      };
+      const offer = allOffers().find((item) => item.id === offerId);
+      state.deal = { offerId: offer.id, seller: offer.seller, rlp: offer.rlp, price: offer.price, step: 0 };
       saveState();
       renderDeal();
-      showScreen("deal");
-      showToast("Offer reserved in demo mode.");
-    }
-
-    function stepHelp(index) {
-      const help = [
-        "Buyer opened the deal. Escrow can review it.",
-        "Buyer sends USDC on Base outside this demo.",
-        "Escrow checks the transaction manually.",
-        "Seller moves RLP through the available Rally process.",
-        "Escrow sends USDC to the seller wallet.",
-        "The deal is finished."
-      ];
-      return help[index];
+      showScreen("dealScreen");
+      showToast(t("offerReserved"));
     }
 
     function showScreen(id) {
       screens.forEach((screen) => screen.classList.toggle("active", screen.id === id));
-      tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.screen === id));
+      navButtons.forEach((button) => button.classList.toggle("active", button.dataset.screen === id));
     }
 
     function normalizeHandle(value) {
@@ -901,7 +1091,14 @@
     }
 
     function formatNumber(value) {
-      return new Intl.NumberFormat("en-US").format(value);
+      return new Intl.NumberFormat(state.lang === "ru" ? "ru-RU" : state.lang === "tr" ? "tr-TR" : "en-US").format(value);
+    }
+
+    function compactNumber(value) {
+      return new Intl.NumberFormat(state.lang === "ru" ? "ru-RU" : state.lang === "tr" ? "tr-TR" : "en-US", {
+        notation: "compact",
+        maximumFractionDigits: 1
+      }).format(value);
     }
 
     function showToast(message) {
@@ -910,7 +1107,6 @@
       clearTimeout(showToast.timer);
       showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
-
   </script>
 </body>
 </html>

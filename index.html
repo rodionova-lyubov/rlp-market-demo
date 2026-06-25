@@ -451,8 +451,56 @@
     }
 
     @media (max-width: 390px) {
-      .deal-grid, .summary { grid-template-columns: 1fr; }
-      .actions { grid-template-columns: 1fr; }
+      .app {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .card-body {
+        padding: 12px;
+      }
+
+      .deal-grid {
+        gap: 6px;
+      }
+
+      .metric {
+        padding: 8px 7px;
+      }
+
+      .metric .value {
+        font-size: 14px;
+      }
+
+      .summary {
+        gap: 6px;
+      }
+
+      .stat {
+        padding: 8px;
+      }
+
+      .stat .value {
+        font-size: 14px;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-left {
+        gap: 9px;
+      }
+
+      .logo {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
@@ -983,9 +1031,8 @@
                   <span class="value">$${rate.toFixed(2)}</span>
                 </div>
               </div>
-              <div class="actions">
+              <div class="actions single">
                 <button class="btn" data-buy="${offer.id}">${t("buy")}</button>
-                <button class="btn secondary" data-details="${offer.id}">${t("details")}</button>
               </div>
             </div>
           </article>
@@ -994,12 +1041,6 @@
 
       offerList.querySelectorAll("[data-buy]").forEach((button) => {
         button.addEventListener("click", () => startDeal(button.dataset.buy));
-      });
-      offerList.querySelectorAll("[data-details]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const offer = allOffers().find((item) => item.id === button.dataset.details);
-          showToast(`${offer.seller}: ${formatNumber(offer.rlp)} RLP, ${offer.price} USDC`);
-        });
       });
     }
 
